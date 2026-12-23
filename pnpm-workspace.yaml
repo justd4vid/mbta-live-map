@@ -1,0 +1,6 @@
+packages:
+  - client
+  - server
+# esbuild works without its install script, so don't run it.
+allowBuilds:
+  esbuild: false
