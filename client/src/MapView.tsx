@@ -144,6 +144,22 @@ function addLayers(map: maplibregl.Map, theme: Theme): void {
     },
   });
   map.addLayer({
+    id: "trains",
+    type: "symbol",
+    source: "trains",
+    layout: {
+      "icon-image": ["concat", "train-", ["get", "line"]],
+      "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.45, 14, 1],
+      "icon-rotate": ["get", "bearing"],
+      // Keeps arrows aligned with the track when the map itself is rotated.
+      "icon-rotation-alignment": "map",
+      // Never hide a train because it overlaps something.
+      "icon-allow-overlap": true,
+      "icon-ignore-placement": true,
+    },
+  });
+  // Above the trains, so that names stay readable.
+  map.addLayer({
     id: "station-names",
     type: "symbol",
     source: "stations",
@@ -161,21 +177,8 @@ function addLayers(map: maplibregl.Map, theme: Theme): void {
       "text-color": dark ? "#eee" : "#222",
       "text-halo-color": dark ? "#111" : "#fff",
       "text-halo-width": 1.5,
-    },
-  });
-  map.addLayer({
-    id: "trains",
-    type: "symbol",
-    source: "trains",
-    layout: {
-      "icon-image": ["concat", "train-", ["get", "line"]],
-      "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.55, 14, 1],
-      "icon-rotate": ["get", "bearing"],
-      // Keeps arrows aligned with the track when the map itself is rotated.
-      "icon-rotation-alignment": "map",
-      // Never hide a train because it overlaps something.
-      "icon-allow-overlap": true,
-      "icon-ignore-placement": true,
+      // Bright text on black stands out too much at full strength.
+      "text-opacity": dark ? 0.7 : 0.85,
     },
   });
 }

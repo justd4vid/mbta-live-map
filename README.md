@@ -2,6 +2,8 @@
 
 Live map of Boston's Red, Orange, Green and Blue Line trains.
 
+![Screenshot of UI](image.png)
+
 ## Setup
 
 1. Install dependencies: `pnpm install`
